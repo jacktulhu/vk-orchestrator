@@ -1,0 +1,39 @@
+# Конфигурация оркестратора. Секреты хранятся отдельно, в файле .env.
+timezone: Europe/Moscow
+
+vault:
+  path: ./vault
+  daily_dir: Daily                      # здесь лежат YYYY-MM-DD.md
+  daily_heading: Авто-Standup           # заголовок H2 для сводки
+  priorities_file: Strategy/Приоритеты.md
+  epics_file: Strategy/Статус эпиков.md
+  epics_heading: Прогресс по эпикам
+  sprint_file: Sprints/Спринт 12.md     # в YAML этой заметки: start, end
+  sprint_goals_heading: Цели спринта    # раздел заполняет человек
+  sprint_heading: Итоги спринта         # раздел обновляет оркестратор
+  tasks_dir: Tasks                      # узлы графа, на которые ведут wikilinks
+
+jira:
+  project: TEAM
+  # Для настоящего спринта Jira: 'project = TEAM AND sprint = "Sprint 12"'
+  sprint_jql: 'project = TEAM AND labels = "sprint-12"'
+  sprint_marker: sprint-12              # метка или имя спринта для поиска Scope Creep
+  max_issues: 500
+
+analysis:
+  delta_hours: 24                       # окно дельты для standup
+  stale_hours: 72                       # порог зависшей задачи
+  epics_period_days: 7                  # за сколько дней показывать закрытые задачи
+  use_simulated_history: true           # для данных сидера; для боевого проекта false
+  blocked_label: blocked
+  statuses:                             # имена статусов из истории Jira
+    todo: [To Do, Backlog, Selected for Development, К выполнению]
+    in_progress: [In Progress, In Review, В работе, На проверке]
+    done: [Done, Closed, Resolved, Готово]
+
+agent:
+  max_steps: 10
+  temperature: 0.1
+
+schedule:                               # для команды serve
+  time: "09:30"

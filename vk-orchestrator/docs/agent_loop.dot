@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.45, ranksep=0.45, dpi=130, bgcolor=white, pad=0.3]
+  node [shape=box, style="rounded,filled", fillcolor="#F3F6FA", color="#5B6B7F", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.1"]
+  edge [color="#5B6B7F", fontname="DejaVu Sans", fontsize=11]
+  start [label="Запуск по расписанию или вручную", fillcolor="#DCE9F9"]
+  ctx [label="Оркестратор готовит контекст:\nпромпт, JQL, приоритеты или цели спринта"]
+  llm [label="LLM выбирает следующее действие\n(Reason)", fillcolor="#E9E1F7"]
+  icpt [label="Оркестратор перехватывает\nвызов инструмента (Act)", shape=diamond, style=filled, fillcolor="#FFF3D6", margin="0.02,0.02"]
+  jira [label="jira_search, jira_get_issue\nMCP-сервер mcp-atlassian, только чтение", fillcolor="#DDF1E4"]
+  an [label="analyze_issues\nкод считает дельту, зависшие задачи,\nпрогресс эпиков, Scope Creep"]
+  obs [label="Результат или ошибка\nвозвращается в LLM (Observe)"]
+  chk [label="submit_report:\nотчёт совпал с фактами?", shape=diamond, style=filled, fillcolor="#FFF3D6", margin="0.02,0.02"]
+  ast [label="AST-инжектор: разбор Markdown,\nзамена своего блока под заголовком H2"]
+  save [label="Атомарная запись в Obsidian\nи новые узлы графа Tasks/KEY.md", fillcolor="#DCE9F9"]
+  stop [label="Лимит шагов исчерпан:\nошибка в журнале, файлы не изменены", fillcolor="#FBE3E0"]
+  start -> ctx -> llm -> icpt
+  icpt -> jira [label=" данные Jira"]
+  icpt -> an [label=" расчёт"]
+  icpt -> chk [label=" сдача отчёта"]
+  jira -> obs
+  an -> obs
+  chk -> obs [label=" нет, список ошибок"]
+  obs -> llm [constraint=false, label=" следующий шаг"]
+  chk -> ast [label=" да"]
+  ast -> save
+  obs -> stop [label=" шаги закончились"]
+}
